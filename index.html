@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>دعوة حفل التخرّج — صندوق البداية</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@200;300;400;500;600;700&family=Amiri:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--blue:#6BA9D3;--teal:#7DC8C5;--pink:#EEB4D3;--purple:#8F80AF;--red:#ED6A6C;--ink:#3a4a57;--ink-soft:#6b7b88;--paper:#fdfcfa;--cream:#f4f9fb;--gold:#d9b86a;}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+html,body{height:100%;}
+body{font-family:'Readex Pro',sans-serif;direction:rtl;color:var(--ink);
+background:radial-gradient(circle at 15% 8%,rgba(238,180,211,.45),transparent 45%),radial-gradient(circle at 88% 22%,rgba(125,200,197,.45),transparent 42%),radial-gradient(circle at 50% 100%,rgba(143,128,175,.3),transparent 55%),linear-gradient(165deg,#eaf5f8,#eef0f4 55%,#f6ecf3);
+overflow-x:hidden;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:16px;}
+.bg-petals{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0;}
+.bg-petals i{position:absolute;display:block;border-radius:50% 0 50% 50%;opacity:.18;animation:fall linear infinite;}
+@keyframes fall{0%{transform:translateY(-12vh) rotate(0)}100%{transform:translateY(114vh) rotate(420deg)}}
+.stage{position:relative;z-index:2;width:100%;max-width:434px;}
+
+/* sound btn */
+#soundBtn{position:fixed;top:14px;left:14px;z-index:60;background:rgba(255,255,255,.9);border:1px solid rgba(107,169,211,.4);border-radius:50%;width:48px;height:48px;font-size:21px;cursor:pointer;box-shadow:0 6px 16px rgba(58,74,87,.2);backdrop-filter:blur(4px);animation:soundPulse 2.5s infinite;}
+@keyframes soundPulse{0%,100%{box-shadow:0 6px 16px rgba(58,74,87,.2)}50%{box-shadow:0 6px 24px rgba(107,169,211,.6)}}
+
+/* SCREEN 1 */
+.s-box{text-align:center;padding:18px 16px;animation:fade .8s ease both;}
+.brandbar{display:flex;flex-direction:column;align-items:center;gap:6px;margin-bottom:24px;}
+.brandbar .brandmark{height:56px;}
+.brandtext{font-size:15px;font-weight:700;color:var(--blue);display:flex;flex-direction:column;line-height:1.3;}
+.brandtext small{font-size:10px;font-weight:400;color:var(--ink-soft);letter-spacing:1px;}
+.s-box .ey{font-size:12px;letter-spacing:4px;color:var(--blue);font-weight:600;margin-bottom:22px;}
+.giftwrap{width:244px;height:252px;margin:0 auto 26px;position:relative;cursor:pointer;animation:idle 3s ease-in-out infinite;}
+.giftwrap:active{transform:scale(.95);}
+.spark{position:absolute;font-size:20px;opacity:0;animation:twinkle 2.4s ease-in-out infinite;}
+.spark:nth-child(1){top:0;right:34px;color:var(--pink);animation-delay:0s;}
+.spark:nth-child(2){top:24px;left:18px;color:var(--teal);animation-delay:.6s;}
+.spark:nth-child(3){bottom:74px;right:2px;color:var(--purple);animation-delay:1.1s;}
+.spark:nth-child(4){bottom:40px;left:30px;color:var(--blue);animation-delay:1.7s;}
+@keyframes twinkle{0%,100%{opacity:0;transform:scale(.4) rotate(0)}50%{opacity:1;transform:scale(1) rotate(90deg)}}
+.glow{position:absolute;top:48%;left:50%;transform:translate(-50%,-50%) scale(0);width:160px;height:160px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.95),rgba(238,180,211,.45) 38%,transparent 72%);z-index:1;transition:transform .7s ease;}
+.lid{position:absolute;top:52px;left:50%;transform:translateX(-50%);width:210px;height:60px;border-radius:16px;background:linear-gradient(135deg,var(--blue),var(--purple));box-shadow:0 10px 26px rgba(143,128,175,.4),inset 0 2px 6px rgba(255,255,255,.4);z-index:5;transition:transform .8s cubic-bezier(.5,-.55,.3,1.5),opacity .6s;}
+.lid::after{content:'';position:absolute;bottom:-7px;right:50%;transform:translateX(50%);width:34px;height:20px;background:var(--pink);border-radius:0 0 8px 8px;}
+.base{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);width:188px;height:134px;border-radius:18px;background:linear-gradient(135deg,var(--teal),var(--blue));box-shadow:0 22px 48px rgba(107,169,211,.45),inset 0 2px 7px rgba(255,255,255,.35);z-index:2;overflow:hidden;}
+.base::before{content:'';position:absolute;bottom:-30px;right:-20px;width:120px;height:120px;border-radius:50% 0 50% 50%;background:rgba(255,255,255,.12);}
+.ribbon{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);width:34px;height:134px;background:linear-gradient(180deg,rgba(255,255,255,.75),rgba(255,255,255,.55));z-index:3;}
+.bow{position:absolute;top:18px;left:50%;transform:translateX(-50%);font-size:42px;z-index:6;transition:opacity .4s,transform .5s;}
+.cap{position:absolute;top:40px;left:50%;transform:translate(-50%,-30%) scale(.3);font-size:60px;z-index:4;opacity:0;transition:all .7s ease .15s;}
+.giftwrap.open .lid{transform:translateX(-50%) translateY(-96px) rotate(-15deg);opacity:0;}
+.giftwrap.open .bow{opacity:0;transform:translateX(-50%) translateY(-44px);}
+.giftwrap.open .glow{transform:translate(-50%,-50%) scale(2.7);}
+.giftwrap.open .cap{opacity:1;transform:translate(-50%,-96%) scale(1) rotate(-8deg);}
+.tap{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.7);border:1px solid rgba(107,169,211,.35);border-radius:30px;padding:12px 26px;font-size:14px;color:var(--blue);font-weight:600;animation:pulse 2s infinite;backdrop-filter:blur(5px);box-shadow:0 6px 18px rgba(107,169,211,.18);}
+.s-box .qt{font-family:'Amiri',serif;font-size:18px;line-height:2;margin-top:22px;max-width:300px;margin-inline:auto;font-style:italic;color:var(--ink-soft);}
+@keyframes idle{0%,100%{transform:translateY(0) rotate(-1.5deg)}50%{transform:translateY(-10px) rotate(1.5deg)}}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.65;transform:scale(1.05)}}
+@keyframes fade{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+
+/* SCREEN 2 letter */
+.s-letter{display:none;text-align:center;padding:34px 26px;min-height:84vh;flex-direction:column;justify-content:center;}
+.s-letter.show{display:flex;animation:fade 1s ease both;}
+.letter-birds{display:flex;justify-content:center;margin-bottom:14px;opacity:0;animation:dropIn .9s ease .1s forwards;}
+.letter-birds img{width:92px;filter:drop-shadow(0 8px 16px rgba(143,128,175,.25));}
+.lpar{font-family:'Amiri',serif;font-size:22px;line-height:2.5;margin-bottom:20px;opacity:0;transform:translateY(16px);}
+.lpar.in{animation:lineIn 1s ease forwards;}
+.lpar .hl{color:var(--blue);font-weight:700;font-style:normal;}.lpar .hl2{color:var(--teal);font-weight:700;font-style:normal;}.lpar .hl3{color:var(--purple);font-weight:700;font-style:normal;}
+.cont-btn{margin-top:14px;background:linear-gradient(135deg,var(--blue),var(--teal));color:#fff;border:none;border-radius:30px;padding:16px 42px;font-family:'Readex Pro';font-size:15px;font-weight:600;cursor:pointer;box-shadow:0 12px 30px rgba(107,169,211,.4);opacity:0;animation:fade 1s ease 1s forwards;}
+.cont-btn:active{transform:scale(.96);}
+@keyframes dropIn{from{opacity:0;transform:translateY(-20px) scale(.6)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes lineIn{to{opacity:1;transform:translateY(0)}}
+
+/* SCREEN 3 card */
+.card{display:none;background:var(--paper);border-radius:30px;overflow:hidden;box-shadow:0 36px 84px rgba(58,74,87,.28);border:1px solid rgba(217,184,106,.25);}
+.card.show{display:block;animation:cardRise 1s cubic-bezier(.2,.7,.2,1) both;}
+@keyframes cardRise{from{opacity:0;transform:translateY(46px) scale(.95)}to{opacity:1;transform:translateY(0) scale(1)}}
+.chead{background:linear-gradient(150deg,var(--blue) 0%,var(--teal) 55%,var(--purple) 135%);padding:24px 26px 104px;text-align:center;position:relative;overflow:hidden;}
+.chead::before{content:'';position:absolute;inset:0;opacity:.13;background:radial-gradient(circle at 22% 14%,#fff,transparent 42%);}
+.chead-petal{position:absolute;border-radius:50% 0 50% 50%;opacity:.16;background:#fff;}
+.cp1{width:90px;height:90px;top:-20px;left:-16px;}.cp2{width:60px;height:60px;bottom:60px;right:-10px;border-radius:50% 50% 0 50%;}
+.logo-chip{background:rgba(255,255,255,.96);border-radius:16px;padding:8px 14px;display:inline-flex;align-items:center;gap:8px;box-shadow:0 8px 22px rgba(0,0,0,.14);position:relative;z-index:1;margin-bottom:12px;}
+.logo-chip .brandmark{height:40px;}
+.chead .il{color:#fff;font-size:14px;font-weight:500;position:relative;z-index:1;max-width:300px;margin:0 auto;line-height:1.7;}
+.kids{position:absolute;bottom:-2px;left:0;width:100%;display:flex;justify-content:space-between;align-items:flex-end;padding:0 4px;z-index:2;pointer-events:none;}
+.kids .kid{position:relative;width:118px;}
+.kids .kid img{width:100%;filter:drop-shadow(0 -3px 12px rgba(0,0,0,.18));transform-origin:bottom center;}
+.kids .kid.boy img{transform:scaleX(-1);animation:hopB 2.6s ease-in-out infinite;}
+.kids .kid.girl img{animation:hopG 2.6s ease-in-out infinite .4s;}
+@keyframes hopB{0%,100%{transform:scaleX(-1) translateY(0) rotate(0)}50%{transform:scaleX(-1) translateY(-12px) rotate(3deg)}}
+@keyframes hopG{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-12px) rotate(-3deg)}}
+/* thrown caps */
+.thrown-cap{position:absolute;font-size:26px;top:-6px;opacity:0;animation:throwCap 2.6s ease-in-out infinite;}
+.kids .kid.boy .thrown-cap{right:30px;animation-delay:0s;}
+.kids .kid.girl .thrown-cap{left:30px;animation-delay:.4s;}
+@keyframes throwCap{0%,30%{opacity:0;transform:translateY(0) rotate(0)}50%{opacity:1;transform:translateY(-30px) rotate(-25deg)}70%{opacity:1;transform:translateY(-22px) rotate(-12deg)}100%{opacity:0;transform:translateY(0) rotate(0)}}
+.wave{position:absolute;bottom:-1px;left:0;width:100%;display:block;z-index:1;}
+
+.tblock{padding:6px 26px 6px;text-align:center;position:relative;z-index:3;margin-top:4px;}
+.tpre{font-size:12px;color:var(--teal);letter-spacing:3px;font-weight:600;margin-bottom:4px;}
+.mtitle{font-family:'Amiri',serif;font-size:50px;font-weight:700;background:linear-gradient(120deg,var(--blue),var(--purple) 60%,var(--red));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;line-height:1.2;}
+.tsub{font-size:13px;color:var(--ink-soft);margin-top:4px;}
+.class-badge{margin:14px auto 4px;display:block;width:78px;opacity:.92;}
+.confetti-row{font-size:15px;letter-spacing:6px;margin-top:6px;}
+
+.qcard{margin:16px 22px;padding:22px 20px;border-radius:18px;background:linear-gradient(135deg,rgba(107,169,211,.12),rgba(238,180,211,.14));border:1px solid rgba(125,200,197,.3);text-align:center;position:relative;}
+.qcard::before{content:'❝';position:absolute;top:4px;right:14px;font-size:34px;color:var(--teal);opacity:.4;font-family:'Amiri',serif;}
+.qcard .q{font-family:'Amiri',serif;font-size:17px;line-height:2.1;font-style:italic;color:var(--ink);}
+
+.divider{display:flex;align-items:center;justify-content:center;gap:10px;margin:18px 22px;}
+.divider .ln{flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);}
+.divider .dot{color:var(--gold);font-size:14px;}
+
+.details{padding:4px 22px;}
+.drow{display:flex;align-items:center;gap:15px;padding:15px 16px;margin-bottom:11px;background:var(--cream);border-radius:16px;border-right:4px solid var(--blue);box-shadow:0 4px 14px rgba(58,74,87,.05);}
+.drow:nth-child(2){border-right-color:var(--teal);}.drow:nth-child(3){border-right-color:var(--pink);}
+.dico{width:48px;height:48px;border-radius:14px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:23px;color:#fff;background:linear-gradient(135deg,var(--blue),var(--teal));}
+.drow:nth-child(2) .dico{background:linear-gradient(135deg,var(--teal),var(--purple));}.drow:nth-child(3) .dico{background:linear-gradient(135deg,var(--pink),var(--red));}
+.dlabel{font-size:12px;color:var(--ink-soft);margin-bottom:2px;}.dval{font-size:17px;font-weight:600;}
+
+.locbtn{display:flex;align-items:center;justify-content:center;gap:10px;width:calc(100% - 44px);margin:4px 22px 14px;padding:16px;background:linear-gradient(135deg,var(--purple),var(--blue));color:#fff;border:none;border-radius:16px;font-family:'Readex Pro';font-size:15px;font-weight:600;cursor:pointer;text-decoration:none;box-shadow:0 10px 26px rgba(143,128,175,.35);}
+.locbtn:active{transform:scale(.97);}
+
+.section{padding:16px 22px 6px;}
+.sec-title{text-align:center;font-family:'Amiri',serif;font-size:26px;font-weight:700;margin-bottom:4px;}
+.sec-title.blue{color:var(--blue);}.sec-title.teal{color:var(--teal);}
+.sec-line{width:64px;height:3px;border-radius:2px;margin:0 auto 20px;}
+.sec-line.blue{background:linear-gradient(90deg,var(--blue),var(--teal));}.sec-line.teal{background:linear-gradient(90deg,var(--teal),var(--pink));}
+
+.aitem{display:flex;align-items:center;gap:13px;padding:13px 15px;margin-bottom:10px;background:var(--cream);border-radius:14px;opacity:0;transform:translateX(18px);border:1px solid rgba(217,184,106,.12);}
+.aitem.in{animation:slideI .5s ease forwards;}
+@keyframes slideI{to{opacity:1;transform:translateX(0)}}
+.anum{width:34px;height:34px;border-radius:50%;flex-shrink:0;background:linear-gradient(135deg,var(--blue),var(--teal));color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;}
+.aico{font-size:21px;flex-shrink:0;}
+.atxt{flex:1;}.att{font-size:15px;font-weight:600;}.awho{font-size:12px;color:var(--ink-soft);margin-top:1px;}
+
+.grad-group{margin-bottom:22px;background:var(--cream);border-radius:20px;padding:18px 16px;border:1px solid rgba(217,184,106,.15);}
+.gg-head{display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:14px;}
+.gg-badge{font-size:14px;font-weight:700;color:#fff;padding:7px 20px;border-radius:30px;}
+.gg-badge.j{background:linear-gradient(135deg,var(--blue),var(--purple));}.gg-badge.b{background:linear-gradient(135deg,var(--teal),var(--red));}
+.ggrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;}
+.gphoto{aspect-ratio:3/4;border-radius:14px;overflow:hidden;display:flex;align-items:center;justify-content:center;font-size:10px;text-align:center;padding:6px;color:var(--ink-soft);background:#fff;}
+.gphoto.j{border:2px dashed rgba(107,169,211,.5);}.gphoto.b{border:2px dashed rgba(125,200,197,.55);}
+.gphoto img{width:100%;height:100%;object-fit:cover;}
+
+.cfoot{background:linear-gradient(150deg,var(--teal),var(--blue) 65%,var(--purple));padding:32px 26px;text-align:center;margin-top:18px;position:relative;overflow:hidden;}
+.cfoot::before{content:'';position:absolute;inset:0;opacity:.12;background:radial-gradient(circle at 72% 22%,#fff,transparent 42%);}
+.fmsg{color:#fff;font-family:'Amiri',serif;font-size:21px;line-height:1.9;position:relative;z-index:1;}
+.fsub{color:rgba(255,255,255,.92);font-size:13px;margin-top:12px;position:relative;z-index:1;display:flex;align-items:center;justify-content:center;gap:8px;}
+.fsub .brandmark{height:28px;}
+.replay{display:block;margin:16px auto 6px;background:none;border:none;color:var(--ink-soft);font-size:12px;cursor:pointer;font-family:'Readex Pro';text-decoration:underline;}
+</style>
+</head>
+<body>
+<audio id="bgm" loop preload="auto" playsinline webkit-playsinline src="assets/graduation.mp3"></audio>
+<button id="soundBtn" onclick="toggleSound()">🔇</button>
+<canvas id="confetti" style="position:fixed;inset:0;pointer-events:none;z-index:50;"></canvas>
+<div class="bg-petals" id="bg"></div>
+<div class="stage">
+
+  <div class="s-box" id="sBox">
+    <div class="brandbar"><svg class="brandmark" viewBox="0 0 120 110" xmlns="http://www.w3.org/2000/svg" aria-label="حضانات الشارقة">
+<circle cx="60" cy="14" r="9" fill="#6BA9D3"/><circle cx="30" cy="34" r="8" fill="#7DC8C5"/><circle cx="90" cy="34" r="8" fill="#7DC8C5"/>
+<path d="M60 30 C50 30 44 40 44 52 L44 78 C44 86 50 92 60 92 C70 92 76 86 76 78 L76 52 C76 40 70 30 60 30 Z" fill="#9FC3E0" stroke="#5790b8" stroke-width="3"/>
+<path d="M44 56 C30 50 16 54 14 56 C12 78 26 96 44 92 C46 80 46 66 44 56 Z" fill="#7DC8C5" stroke="#5aa39a" stroke-width="3"/>
+<path d="M76 56 C90 50 104 54 106 56 C108 78 94 96 76 92 C74 80 74 66 76 56 Z" fill="#7DC8C5" stroke="#5aa39a" stroke-width="3"/>
+<rect x="53" y="64" width="14" height="30" rx="5" fill="#fff" stroke="#5790b8" stroke-width="3"/></svg><span class="brandtext">حضانات الشارقة<small>Sharjah Nurseries</small></span></div>
+    <div class="ey">دعوة خاصة بين يديك</div>
+    <div class="giftwrap" id="gift" onclick="openBox()">
+      <span class="spark">✦</span><span class="spark">✧</span><span class="spark">✦</span><span class="spark">✧</span>
+      <div class="glow"></div><div class="cap">🎓</div><div class="lid"></div><div class="ribbon"></div><div class="base"></div><div class="bow">🎀</div>
+    </div>
+    <div class="tap">✨ المسي الصندوق لتفتحيه</div>
+    <div class="qt">صندوقٌ صغير… يحمل أكبر حكاية.</div>
+  </div>
+
+  <div class="s-letter" id="sLetter">
+    <div class="letter-birds"><img src="assets/bird.png" alt=""></div>
+    <p class="lpar" data-d="0">قبل سنواتٍ… <span class="hl">فتحنا صندوقنا الصغير</span>، فدخلت إليه خطواتٌ مترددة، وعيونٌ تبحث عن الأمان.</p>
+    <p class="lpar" data-d="1">رعيناهم كما لو كانوا أبناءنا… <span class="hl2">زرعنا فيهم الحرف، والقيمة، والثقة.</span></p>
+    <p class="lpar" data-d="2">واليوم… <span class="hl3">يكبر صغارنا، ويقفون على عتبة حلمهم الأول.</span></p>
+    <p class="lpar" data-d="3" style="font-size:25px;">فشاركونا الفرح…<br>وكونوا شهودًا على بدايتهم 🎓</p>
+    <button class="cont-btn" onclick="showCard()">افتح الدعوة ←</button>
+  </div>
+
+  <div class="card" id="card">
+    <div class="chead">
+      <span class="chead-petal cp1"></span><span class="chead-petal cp2"></span>
+      <div class="logo-chip"><svg class="brandmark" viewBox="0 0 120 110" xmlns="http://www.w3.org/2000/svg" aria-label="حضانات الشارقة">
+<circle cx="60" cy="14" r="9" fill="#6BA9D3"/><circle cx="30" cy="34" r="8" fill="#7DC8C5"/><circle cx="90" cy="34" r="8" fill="#7DC8C5"/>
+<path d="M60 30 C50 30 44 40 44 52 L44 78 C44 86 50 92 60 92 C70 92 76 86 76 78 L76 52 C76 40 70 30 60 30 Z" fill="#9FC3E0" stroke="#5790b8" stroke-width="3"/>
+<path d="M44 56 C30 50 16 54 14 56 C12 78 26 96 44 92 C46 80 46 66 44 56 Z" fill="#7DC8C5" stroke="#5aa39a" stroke-width="3"/>
+<path d="M76 56 C90 50 104 54 106 56 C108 78 94 96 76 92 C74 80 74 66 76 56 Z" fill="#7DC8C5" stroke="#5aa39a" stroke-width="3"/>
+<rect x="53" y="64" width="14" height="30" rx="5" fill="#fff" stroke="#5790b8" stroke-width="3"/></svg></div>
+      <div class="il">تتشرّف حضانتا جُمانة وباحثة البادية بدعوتكم</div>
+      <div class="kids">
+        <div class="kid girl"><span class="thrown-cap">🎓</span><img src="assets/girl.png" alt=""></div>
+        <div class="kid boy"><span class="thrown-cap">🎓</span><img src="assets/boy.png" alt=""></div>
+      </div>
+      <svg class="wave" viewBox="0 0 434 44" preserveAspectRatio="none"><path d="M0,44 C120,6 314,6 434,44 Z" fill="#fdfcfa"/></svg>
+    </div>
+
+    <div class="tblock">
+      <div class="tpre">حفل تخرّج أطفالنا</div>
+      <div class="mtitle">صندوق البداية</div>
+      <div class="tsub">من أوّل حضن… إلى أوّل حلم</div>
+      <img class="class-badge" src="assets/class2026.png" alt="Class of 2026">
+      <div class="confetti-row">🎈 🎓 🎀 🌷 ✨</div>
+    </div>
+
+    <div class="qcard"><div class="q">في كل بدايةٍ صندوقٌ صغير…<br>نفتحه اليوم، فتخرج منه حكاية أطفالنا.</div></div>
+
+    <div class="divider"><span class="ln"></span><span class="dot">✦</span><span class="ln"></span></div>
+
+    <div class="details">
+      <div class="drow"><div class="dico">📅</div><div><div class="dlabel">اليوم والتاريخ</div><div class="dval">الخميس ١١ يونيو ٢٠٢٦</div></div></div>
+      <div class="drow"><div class="dico">🕙</div><div><div class="dlabel">الوقت</div><div class="dval">الساعة ١٠ صباحاً</div></div></div>
+      <div class="drow"><div class="dico">📍</div><div><div class="dlabel">المكان</div><div class="dval">مسرح مدرسة الباحثة</div></div></div>
+    </div>
+    <a class="locbtn" href="https://maps.app.goo.gl/DREyFBtbVJz1piTL6" target="_blank" rel="noopener">🗺️ اضغط لفتح الموقع على الخريطة</a>
+
+    <div class="section">
+      <div class="sec-title blue">برنامج الحفل</div><div class="sec-line blue"></div>
+      <div class="aitem"><div class="anum">١</div><div class="aico">🎁</div><div class="atxt"><div class="att">صندوق البداية</div></div></div>
+      <div class="aitem"><div class="anum">٢</div><div class="aico">🇦🇪</div><div class="atxt"><div class="att">الوطن</div></div></div>
+      <div class="aitem"><div class="anum">٣</div><div class="aico">🎀</div><div class="atxt"><div class="att">كلمة المديرة</div></div></div>
+      <div class="aitem"><div class="anum">٤</div><div class="aico">📖</div><div class="atxt"><div class="att">القرآن في الصدور</div></div></div>
+      <div class="aitem"><div class="anum">٥</div><div class="aico">🏛️</div><div class="atxt"><div class="att">ذاكرة جُمانة</div></div></div>
+      <div class="aitem"><div class="anum">٦</div><div class="aico">💪</div><div class="atxt"><div class="att">ماذا لو كان صعبًا؟</div></div></div>
+      <div class="aitem"><div class="anum">٧</div><div class="aico">🌊</div><div class="atxt"><div class="att">ذاكرة الباحثة</div></div></div>
+      <div class="aitem"><div class="anum">٨</div><div class="aico">🎵</div><div class="atxt"><div class="att">نحن هنا — صنّاع الأمل</div></div></div>
+      <div class="aitem"><div class="anum">٩</div><div class="aico">🌱</div><div class="atxt"><div class="att">أنشودة البذرة</div></div></div>
+      <div class="aitem"><div class="anum">١٠</div><div class="aico">🎓</div><div class="atxt"><div class="att">تكريم أطفال جُمانة</div></div></div>
+      <div class="aitem"><div class="anum">١١</div><div class="aico">🎓</div><div class="atxt"><div class="att">تكريم أطفال الباحثة</div></div></div>
+    </div>
+
+    <div class="section">
+      <div class="sec-title teal">خريجونا الأعزاء</div><div class="sec-line teal"></div>
+      <div class="grad-group">
+        <div class="gg-head"><span class="gg-badge j">🌸 براعم جُمانة</span></div>
+        <div class="ggrid"><div class="gphoto j">صورة الطفل</div><div class="gphoto j">صورة الطفل</div><div class="gphoto j">صورة الطفل</div></div>
+      </div>
+      <div class="grad-group">
+        <div class="gg-head"><span class="gg-badge b">🌿 براعم الباحثة</span></div>
+        <div class="ggrid"><div class="gphoto b">صورة الطفل</div><div class="gphoto b">صورة الطفل</div><div class="gphoto b">صورة الطفل</div></div>
+      </div>
+    </div>
+
+    <div class="cfoot">
+      <div class="fmsg">حضوركم… يُكمل فرحتنا<br>وأطفالكم بانتظاركم 🤍</div>
+      <div class="fsub"><svg class="brandmark" viewBox="0 0 120 110" xmlns="http://www.w3.org/2000/svg" aria-label="حضانات الشارقة">
+<circle cx="60" cy="14" r="9" fill="#6BA9D3"/><circle cx="30" cy="34" r="8" fill="#7DC8C5"/><circle cx="90" cy="34" r="8" fill="#7DC8C5"/>
+<path d="M60 30 C50 30 44 40 44 52 L44 78 C44 86 50 92 60 92 C70 92 76 86 76 78 L76 52 C76 40 70 30 60 30 Z" fill="#9FC3E0" stroke="#5790b8" stroke-width="3"/>
+<path d="M44 56 C30 50 16 54 14 56 C12 78 26 96 44 92 C46 80 46 66 44 56 Z" fill="#7DC8C5" stroke="#5aa39a" stroke-width="3"/>
+<path d="M76 56 C90 50 104 54 106 56 C108 78 94 96 76 92 C74 80 74 66 76 56 Z" fill="#7DC8C5" stroke="#5aa39a" stroke-width="3"/>
+<rect x="53" y="64" width="14" height="30" rx="5" fill="#fff" stroke="#5790b8" stroke-width="3"/></svg><span>حضانات الشارقة</span></div>
+    </div>
+    <button class="replay" onclick="replay()">↺ إغلاق الصندوق من جديد</button>
+  </div>
+</div>
+
+<script>
+const cols=['#6BA9D3','#7DC8C5','#EEB4D3','#8F80AF','#ED6A6C'];
+const bgp=document.getElementById('bg');
+for(let i=0;i<18;i++){const p=document.createElement('i');const s=8+Math.random()*16;p.style.width=s+'px';p.style.height=s+'px';p.style.background=cols[i%5];p.style.left=Math.random()*100+'%';p.style.animationDuration=(9+Math.random()*10)+'s';p.style.animationDelay=(-Math.random()*14)+'s';bgp.appendChild(p);}
+
+/* audio */
+const bgm=document.getElementById('bgm');let soundOn=false;
+function toggleSound(){soundOn=!soundOn;const b=document.getElementById('soundBtn');if(soundOn){bgm.volume=0.6;bgm.play().catch(()=>{});b.textContent='🔊';}else{bgm.pause();b.textContent='🔇';}}
+function tryPlay(){ if(!soundOn){ soundOn=true; document.getElementById('soundBtn').textContent='🔊'; bgm.volume=0.6; bgm.play().catch(()=>{soundOn=false;document.getElementById('soundBtn').textContent='🔇';});} }
+
+/* confetti */
+const cvs=document.getElementById('confetti'),ctx=cvs.getContext('2d');
+function size(){cvs.width=innerWidth;cvs.height=innerHeight;}size();addEventListener('resize',size);
+const CC=['#6BA9D3','#7DC8C5','#EEB4D3','#8F80AF','#ED6A6C','#d9b86a'];let parts=[],raf=null;
+function burst(n){for(let i=0;i<n;i++){parts.push({x:innerWidth/2+(Math.random()-.5)*140,y:innerHeight*0.4,vx:(Math.random()-.5)*9,vy:-(6+Math.random()*9),g:0.18+Math.random()*0.12,s:6+Math.random()*8,c:CC[(Math.random()*CC.length)|0],r:Math.random()*6,vr:(Math.random()-.5)*0.4,shape:Math.random()<.5?'rect':'circle',life:0});}if(!raf)loop();}
+function loop(){ctx.clearRect(0,0,cvs.width,cvs.height);parts.forEach(p=>{p.vy+=p.g;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;p.life++;ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.r);ctx.fillStyle=p.c;ctx.globalAlpha=Math.max(0,1-p.life/160);if(p.shape==='rect')ctx.fillRect(-p.s/2,-p.s/2,p.s,p.s*0.6);else{ctx.beginPath();ctx.arc(0,0,p.s/2,0,7);ctx.fill();}ctx.restore();});parts=parts.filter(p=>p.y<cvs.height+40&&p.life<170);if(parts.length)raf=requestAnimationFrame(loop);else{raf=null;ctx.clearRect(0,0,cvs.width,cvs.height);}}
+
+
+let _unlocked=false;
+function firstTapUnlock(){ if(_unlocked)return;_unlocked=true; if(!soundOn){ soundOn=true; document.getElementById('soundBtn').textContent='🔊'; bgm.volume=0.6; bgm.play().catch(()=>{soundOn=false;document.getElementById('soundBtn').textContent='🔇';}); } }
+document.addEventListener('touchstart',firstTapUnlock,{once:true});
+document.addEventListener('click',firstTapUnlock,{once:true});
+
+function openBox(){const g=document.getElementById('gift');g.classList.add('open');tryPlay();burst(90);setTimeout(()=>burst(60),350);setTimeout(()=>{document.getElementById('sBox').style.display='none';const L=document.getElementById('sLetter');L.classList.add('show');L.querySelectorAll('.lpar').forEach((p,i)=>{setTimeout(()=>p.classList.add('in'),400+i*1200);});},700);}
+function showCard(){burst(80);document.getElementById('sLetter').classList.remove('show');document.getElementById('sLetter').style.display='none';const c=document.getElementById('card');c.classList.add('show');c.querySelectorAll('.aitem').forEach((it,i)=>setTimeout(()=>it.classList.add('in'),300+i*90));window.scrollTo({top:0,behavior:'smooth'});}
+function replay(){const c=document.getElementById('card');c.classList.remove('show');c.querySelectorAll('.aitem').forEach(it=>it.classList.remove('in'));const L=document.getElementById('sLetter');L.style.display='none';L.classList.remove('show');L.querySelectorAll('.lpar').forEach(p=>p.classList.remove('in'));document.getElementById('sBox').style.display='block';document.getElementById('gift').classList.remove('open');window.scrollTo({top:0,behavior:'smooth'});}
+</script>
+</body>
+</html>
